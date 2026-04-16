@@ -1,0 +1,11 @@
+# Python dependencies for The Peptide Codex data pipeline.
+# Used by .github/workflows/daily-update.yml and local testing.
+# Pin major versions for reproducibility; minors float for security patches.
+
+praw>=7.7,<8              # Reddit API wrapper (scrape_reddit.py)
+tweepy>=4.14,<5           # X / Twitter API v2 client (scrape_twitter.py)
+biopython>=1.83,<2        # PubMed Entrez (fetch_pubmed.py)
+supabase>=2.5,<3          # Supabase Python client (all scripts)
+anthropic>=0.34,<1        # Claude API (summarise_papers.py)
+python-dotenv>=1.0,<2     # Local .env loading
+requests>=2.31,<3         # HTTP fallbacks

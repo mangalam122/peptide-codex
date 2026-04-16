@@ -1,0 +1,226 @@
+{
+  "lastUpdated": "2026-04-16",
+  "notes": "Curated registry of Reddit and X (Twitter) accounts that post about peptides. Used by scripts/filter_trusted.py to assign trust tiers. Handles are intentionally lowercased; tier criteria live in BUILD-SPEC.md section 6, Feature 3.",
+  "sources": [
+    {
+      "platform": "twitter",
+      "username": "peterattia_md",
+      "displayName": "Peter Attia, MD",
+      "tier": "expert",
+      "followerCount": 520000,
+      "peptidePostCount": 140,
+      "verified": true,
+      "bio": "Longevity physician. Founder, Early Medical. Host of The Drive podcast.",
+      "profileUrl": "https://twitter.com/peterattia_md"
+    },
+    {
+      "platform": "twitter",
+      "username": "hubermanlab",
+      "displayName": "Andrew Huberman",
+      "tier": "expert",
+      "followerCount": 1800000,
+      "peptidePostCount": 95,
+      "verified": true,
+      "bio": "Neuroscientist, Stanford School of Medicine. Host of Huberman Lab podcast.",
+      "profileUrl": "https://twitter.com/hubermanlab"
+    },
+    {
+      "platform": "twitter",
+      "username": "kevinrose",
+      "displayName": "Kevin Rose",
+      "tier": "trusted",
+      "followerCount": 1600000,
+      "peptidePostCount": 60,
+      "verified": true,
+      "bio": "Investor, founder. Covers longevity, biohacking, peptides.",
+      "profileUrl": "https://twitter.com/kevinrose"
+    },
+    {
+      "platform": "twitter",
+      "username": "davidasinclair",
+      "displayName": "David Sinclair",
+      "tier": "expert",
+      "followerCount": 410000,
+      "peptidePostCount": 120,
+      "verified": true,
+      "bio": "Professor of Genetics, Harvard Medical School. Longevity researcher.",
+      "profileUrl": "https://twitter.com/davidasinclair"
+    },
+    {
+      "platform": "twitter",
+      "username": "rhondapatrick",
+      "displayName": "Rhonda Patrick, PhD",
+      "tier": "expert",
+      "followerCount": 480000,
+      "peptidePostCount": 75,
+      "verified": true,
+      "bio": "Biomedical scientist. FoundMyFitness. Nutritional health & aging.",
+      "profileUrl": "https://twitter.com/foundmyfitness"
+    },
+    {
+      "platform": "twitter",
+      "username": "bryan_johnson",
+      "displayName": "Bryan Johnson",
+      "tier": "trusted",
+      "followerCount": 2200000,
+      "peptidePostCount": 210,
+      "verified": true,
+      "bio": "Don't Die. Blueprint protocol.",
+      "profileUrl": "https://twitter.com/bryan_johnson"
+    },
+    {
+      "platform": "twitter",
+      "username": "maxlugavere",
+      "displayName": "Max Lugavere",
+      "tier": "trusted",
+      "followerCount": 410000,
+      "peptidePostCount": 40,
+      "verified": true,
+      "bio": "Health & science journalist. Genius Foods.",
+      "profileUrl": "https://twitter.com/maxlugavere"
+    },
+    {
+      "platform": "twitter",
+      "username": "drmarkhyman",
+      "displayName": "Mark Hyman, MD",
+      "tier": "expert",
+      "followerCount": 780000,
+      "peptidePostCount": 55,
+      "verified": true,
+      "bio": "Functional medicine physician. 15x NYT bestselling author.",
+      "profileUrl": "https://twitter.com/drmarkhyman"
+    },
+    {
+      "platform": "twitter",
+      "username": "theliverdoc",
+      "displayName": "Abby Philips, MD",
+      "tier": "expert",
+      "followerCount": 380000,
+      "peptidePostCount": 30,
+      "verified": true,
+      "bio": "Hepatologist. Myth-busting health claims with evidence.",
+      "profileUrl": "https://twitter.com/theliverdr"
+    },
+    {
+      "platform": "twitter",
+      "username": "drjasonfung",
+      "displayName": "Jason Fung, MD",
+      "tier": "expert",
+      "followerCount": 420000,
+      "peptidePostCount": 85,
+      "verified": true,
+      "bio": "Nephrologist. GLP-1 commentary, metabolic health.",
+      "profileUrl": "https://twitter.com/drjasonfung"
+    },
+    {
+      "platform": "twitter",
+      "username": "siimland",
+      "displayName": "Siim Land",
+      "tier": "trusted",
+      "followerCount": 190000,
+      "peptidePostCount": 120,
+      "verified": false,
+      "bio": "Author. Longevity, metabolic health, peptide protocols.",
+      "profileUrl": "https://twitter.com/siimland"
+    },
+    {
+      "platform": "twitter",
+      "username": "carnivoremd",
+      "displayName": "Paul Saladino, MD",
+      "tier": "trusted",
+      "followerCount": 540000,
+      "peptidePostCount": 35,
+      "verified": true,
+      "bio": "Animal-based nutrition. Metabolic health.",
+      "profileUrl": "https://twitter.com/carnivoremd"
+    },
+    {
+      "platform": "reddit",
+      "username": "BPC157experiment",
+      "displayName": "BPC157experiment",
+      "tier": "trusted",
+      "followerCount": 0,
+      "peptidePostCount": 180,
+      "verified": false,
+      "bio": "Long-time r/Peptides contributor. Detailed self-experiment logs.",
+      "profileUrl": "https://reddit.com/user/BPC157experiment"
+    },
+    {
+      "platform": "reddit",
+      "username": "PeptideScience",
+      "displayName": "PeptideScience",
+      "tier": "expert",
+      "followerCount": 0,
+      "peptidePostCount": 420,
+      "verified": false,
+      "bio": "Moderator of r/Peptides. Biochemistry background.",
+      "profileUrl": "https://reddit.com/user/PeptideScience"
+    },
+    {
+      "platform": "reddit",
+      "username": "GLP1_researcher",
+      "displayName": "GLP1_researcher",
+      "tier": "expert",
+      "followerCount": 0,
+      "peptidePostCount": 310,
+      "verified": false,
+      "bio": "Endocrinology PhD candidate. Semaglutide/tirzepatide deep dives.",
+      "profileUrl": "https://reddit.com/user/GLP1_researcher"
+    },
+    {
+      "platform": "reddit",
+      "username": "TB500_logs",
+      "displayName": "TB500_logs",
+      "tier": "trusted",
+      "followerCount": 0,
+      "peptidePostCount": 95,
+      "verified": false,
+      "bio": "Injury recovery protocols. TB-500 + BPC-157 stacks.",
+      "profileUrl": "https://reddit.com/user/TB500_logs"
+    },
+    {
+      "platform": "reddit",
+      "username": "biohack_kit",
+      "displayName": "biohack_kit",
+      "tier": "community",
+      "followerCount": 0,
+      "peptidePostCount": 60,
+      "verified": false,
+      "bio": "Quantified self, peptide self-experimentation reports.",
+      "profileUrl": "https://reddit.com/user/biohack_kit"
+    },
+    {
+      "platform": "reddit",
+      "username": "MorePlatesDaily",
+      "displayName": "MorePlatesDaily",
+      "tier": "trusted",
+      "followerCount": 0,
+      "peptidePostCount": 230,
+      "verified": false,
+      "bio": "Performance-enhancement research. Detailed protocol breakdowns.",
+      "profileUrl": "https://reddit.com/user/MorePlatesDaily"
+    },
+    {
+      "platform": "reddit",
+      "username": "selank_daily",
+      "displayName": "selank_daily",
+      "tier": "community",
+      "followerCount": 0,
+      "peptidePostCount": 48,
+      "verified": false,
+      "bio": "Long-running Selank/Semax user logs.",
+      "profileUrl": "https://reddit.com/user/selank_daily"
+    },
+    {
+      "platform": "reddit",
+      "username": "epithalon_tracker",
+      "displayName": "epithalon_tracker",
+      "tier": "community",
+      "followerCount": 0,
+      "peptidePostCount": 32,
+      "verified": false,
+      "bio": "Longevity peptide tracker. Telomere markers, sleep metrics.",
+      "profileUrl": "https://reddit.com/user/epithalon_tracker"
+    }
+  ]
+}

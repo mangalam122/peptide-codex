@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "peptide-codex",
+      "runtimeExecutable": "/bin/bash",
+      "runtimeArgs": ["/Users/mangalamcby/mach/peptide-codex/.claude/start-dev.sh"],
+      "port": 3099
+    }
+  ]
+}
