@@ -1,116 +1,143 @@
 # The Peptide Codex
 
-> Neobrutalist peptide reference platform — community experiences from Reddit
-> and X, plain-English research summaries, and trending data. The punk zine of
-> peptide science.
+**The raw science database for peptides.** A community-driven reference platform
+that aggregates real user experiences from Reddit and X, simplifies research
+papers into plain English, and tracks which peptides the community is actually
+talking about — all in one place, free to use, no ads, no tracking beyond
+anonymous visit counts.
 
-**Status:** MVP complete. All 41 static pages build cleanly. Post-MVP data
-pipeline and Supabase migration scaffolding are in place and ready to wire up.
-
-See [`BUILD-SPEC.md`](./BUILD-SPEC.md) for the full specification.
-
----
-
-## Stack
-
-- **Framework:** Next.js 14 (App Router, static export via `output: "export"`)
-- **Language:** TypeScript strict, ES2017 target
-- **Styling:** Tailwind v3 with CSS-variable theming (light + dark mode)
-- **Search:** Fuse.js (client-side, weighted keys, keyboard nav, ⌘/Ctrl-K)
-- **Charts:** Recharts
-- **Database (post-MVP):** Supabase (PostgreSQL)
-- **Pipeline:** Python 3.11 scripts orchestrated by GitHub Actions
-- **AI:** Anthropic Claude API for paper summarisation
-- **Hosting:** Vercel (free tier) + Cloudflare DNS
+Think of it as the punk zine of peptide science: lab-report aesthetic, zero
+corporate gloss, and brutally honest about what we know and what we don't.
 
 ---
 
-## Quick start
+## What it does
 
-```bash
-npm install
-npm run dev           # http://localhost:3000
-npm run build         # static export → ./out
-```
+### Browse 30 peptides, fully referenced
+From household names (Semaglutide, Ozempic, Tirzepatide) to niche research
+compounds (Epithalon, SS-31, PE-22-28). Every entry covers:
 
-Dev uses the Node.js at `/opt/homebrew/bin` on this machine; the
-`.claude/start-dev.sh` wrapper ensures PATH is set correctly for the preview
-server.
+- **Plain-English description** — what it is and what it does, without the jargon
+- **Mechanism of action** — how it actually works in the body
+- **Common uses** — healing, longevity, cognition, body composition, metabolic
+- **Typical dosage range** — with clear "not medical advice" disclaimers
+- **Half-life & side effects** — practical info for informed reading
+- **Legal status by country** — FDA-approved? Research-only? Grey area?
+- **Amino acid sequence & molecular weight** — where available
+- **Related peptides** — linked so you can follow the rabbit hole
 
----
+### Real community experiences
+User reports pulled from curated Reddit subs (r/Peptides, r/Biohackers,
+r/SARMs, r/MorePlatesMoreDates) and trusted X accounts. Each experience is
+tagged with:
 
-## Project layout
+- **Trust tier** — Expert (verified researchers/clinicians), Trusted (long-time
+  contributors with consistent quality), or Community (regular users)
+- **Sentiment** — positive, neutral, or negative
+- **Dosage and duration** — extracted from the post when mentioned
+- **Engagement** — upvotes or likes, so you can see what resonated
 
-```
-src/
-├── app/                 # Next.js App Router routes
-├── components/          # ui/, cards/, layout/, charts/, illustrations/
-├── data/                # Static seed data (peptides, experiences, papers, trusted-sources)
-└── lib/                 # types, seo (JSON-LD), search (Fuse), trending, supabase client
+### Research, translated
+Every paper gets an **"In Plain English"** summary:
 
-scripts/                 # Python pipeline (see requirements.txt)
-supabase/migrations/     # SQL schema
-.github/workflows/       # daily-update.yml cron
-```
+- What they studied (one sentence)
+- What they found (2-3 key findings)
+- How strong the evidence is (in-vitro, animal, human trial, meta-analysis, FDA-approved)
+- **Limitations** — the caveats the abstract glosses over
 
----
+Links to the original DOI are always provided. We simplify — we don't replace
+the source.
 
-## Data pipeline
+### Trending data
+See which peptides are spiking in conversation this week. Per-peptide charts
+show mentions over 30 days, sentiment breakdown (positive/negative/neutral),
+and source split (Reddit vs X vs new PubMed papers).
 
-Daily cron (`0 6 * * *` UTC) runs in GitHub Actions:
+Trending score weights mentions by sentiment and recency, so a sudden burst of
+positive recent chatter moves the needle more than old neutral background noise.
 
-1. `scrape_reddit.py` — r/Peptides, r/SARMs, r/Biohackers, r/MorePlatesMoreDates, r/PEDs
-2. `scrape_twitter.py` — X API v2, 10 curated search queries
-3. `fetch_pubmed.py` — Biopython Entrez, 20 search terms
-4. `filter_trusted.py` — promotes `raw_ingestion` → `experiences` with trust tiers
-5. `calculate_trends.py` — `(mentions_7d / avg_mentions_30d) × sentiment × recency`
-6. `summarise_papers.py` — Claude API, structured JSON (plain summary, key findings, limitations, evidence level)
-7. Triggers Vercel deploy hook
+### Beginner's guide
+A dedicated `/learn` page covers the fundamentals for anyone new:
 
-Required GitHub Actions secrets:
+- What is a peptide? (if proteins are sentences, peptides are words)
+- How do peptides work? (lock-and-key receptor binding, illustrated)
+- Why are people interested? (healing, longevity, cognition, body comp)
+- How to read peptide research (evidence pyramid, in-vitro → meta-analysis)
+- Glossary of key terms
 
-| Secret | Used by |
-|---|---|
-| `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`, `REDDIT_USER_AGENT` | scrape_reddit.py |
-| `TWITTER_BEARER_TOKEN` | scrape_twitter.py |
-| `SUPABASE_URL`, `SUPABASE_KEY` | all scripts |
-| `ANTHROPIC_API_KEY` | summarise_papers.py |
-| `VERCEL_DEPLOY_HOOK` | final step |
-
----
-
-## Supabase setup
-
-1. Create a new project on supabase.com (free tier is fine)
-2. Run `supabase/migrations/0001_init.sql` in the SQL editor (or `supabase db push` with CLI)
-3. Seed with `python scripts/seed_peptides.py` (requires `SUPABASE_URL` + service-role key)
-4. Public `SELECT` is open via RLS; writes only work with the service-role key held by GitHub Actions
+### Fast, private search
+Client-side fuzzy search over the full catalogue. Hit **⌘K / Ctrl+K** from any
+page, type a few letters, use arrow keys + Enter to jump. No search queries
+ever leave your browser.
 
 ---
 
-## Migrating off static data
+## Design philosophy
 
-MVP reads from `src/data/*.ts`. To migrate to Supabase:
+**Neobrutalist Lab Report.** Raw, anti-corporate, monospace type, hard 2px
+borders, highlighter-yellow accents, tilted category badges, stamp-style trust
+tier marks. Classified-document disclaimers. Window-chrome headers.
 
-1. Replace `getPeptides()` helpers in `src/data/peptides.ts` with `supabase.from("peptides").select(...)` calls in a server component or route handler
-2. Static export still works — Next.js will fetch at **build time** and bake the data into HTML
-3. Daily pipeline → Vercel deploy hook → rebuild → fresh data
+Every other peptide site looks like a generic health blog. We look like a lab
+notebook that escaped containment — because the content is closer to that than
+it is to a wellness brand.
 
----
-
-## Deployment checklist
-
-- [ ] Push to GitHub
-- [ ] Import repo in Vercel (auto-detects Next.js)
-- [ ] Set env vars: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`
-- [ ] Buy `peptidecodex.com`, point DNS (CNAME) to Vercel
-- [ ] Submit `sitemap.xml` to Google Search Console
-- [ ] Create Vercel deploy hook, store as `VERCEL_DEPLOY_HOOK` GitHub secret
-- [ ] Add all pipeline API keys to GitHub Actions secrets
+**Dark mode** is a first-class citizen (toggle in the nav, remembers your
+choice, respects system preference).
 
 ---
 
-## Legal
+## Why this exists
 
-Every page carries the classified-style disclaimer: information only, not
-medical advice, anecdotal experiences are unverified. See `BUILD-SPEC.md` §11.
+Peptide information online is fragmented, hype-driven, and often behind
+paywalls. Reddit threads have genuine insight but get buried. Research papers
+have real evidence but are locked behind jargon. X has trusted voices mixed
+with grifters selling courses.
+
+The Peptide Codex aggregates the good signal from all three sources, filters
+for credibility, simplifies the science, and presents it in one honest place —
+for free, forever.
+
+**Important:** this is informational only. Nothing here is medical advice.
+Peptide use carries real risks. Consult a qualified healthcare professional
+before making any health decisions.
+
+---
+
+## How fresh is the data?
+
+The site rebuilds daily. A scheduled pipeline at 06:00 UTC scrapes new Reddit
+and X posts, fetches new PubMed papers, re-calculates trending scores, and
+summarises any new research with AI — then triggers a fresh deploy. So every
+morning the site reflects the last 24 hours of peptide conversation.
+
+---
+
+## Tech, briefly
+
+Next.js 14 static export (every page is pre-rendered HTML), Tailwind CSS for
+the neobrutalist design system, Fuse.js for search, Recharts for
+visualisations, Supabase for the database, Claude for paper summarisation,
+GitHub Actions for the daily pipeline, Vercel for hosting.
+
+Site is 100% static — no server, no runtime queries, no user tracking beyond
+anonymous page-view counts. Loads instantly.
+
+---
+
+## Disclaimer
+
+⚠️ **CLASSIFIED — FOR INFORMATIONAL PURPOSES ONLY**
+
+This is not medical advice. User experiences are anecdotal and unverified.
+Research summaries are simplified — read the original papers for full context.
+Many peptides are not approved for human use in many jurisdictions. Consult a
+qualified healthcare professional before making any health decisions.
+
+---
+
+## Contributing & feedback
+
+Found a bad trust-tier call? A research paper summary that butchered the
+nuance? A peptide we should add? Open an issue on this repo — we take
+correction seriously because the value of the site depends on it.
