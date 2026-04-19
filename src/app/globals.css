@@ -7,8 +7,8 @@
   --bg-paper: #f0ede4;
   --bg-white: #faf8f2;
   --ink: #1a1a1a;
-  --ink-soft: #1a1a1a;
-  --ink-faint: #3d3d3d;
+  --ink-soft: #4a4a4a;
+  --ink-faint: #8a8a7a;
   --accent-red: #ff3c00;
   --accent-lime: #ceff00;
   --accent-blue: #2563eb;
@@ -21,13 +21,13 @@
 
 /* ===== DARK MODE ===== */
 .dark {
-  --bg-paper: #121212;
-  --bg-white: #1e1e1e;
-  --ink: #e8e6e1;
-  --ink-soft: #d4d2cc;
-  --ink-faint: #a8a6a0;
-  --accent-red: #ff5a2e;
-  --accent-lime: #d4ff2a;
+  --bg-paper: #1a1a18;
+  --bg-white: #25251f;
+  --ink: #f0ede4;
+  --ink-soft: #c8c2b4;
+  --ink-faint: #7a7870;
+  --accent-red: #ff5a30;
+  --accent-lime: #ceff00;
   --accent-blue: #5b8def;
   --accent-purple: #9f6afe;
   --positive: #34d072;
@@ -36,22 +36,70 @@
   --shadow-color: #000000;
 }
 
-::selection {
-  background: var(--accent-lime);
-  color: #1a1a1a;
+/* Global overflow guard — prevents horizontal scroll at any viewport */
+html,
+body {
+  overflow-x: hidden;
 }
 
-body {
-  background: var(--bg-paper);
-  color: var(--ink);
-  font-family: "Courier New", Courier, monospace;
-  font-size: 15px;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s ease, color 0.2s ease;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg-paper);
+    color: var(--ink);
+    font-family: var(--font-mono), "Space Mono", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  ::selection {
+    background: var(--accent-lime);
+    color: var(--ink);
+  }
+
+  /* Global focus-visible ring for keyboard nav */
+  *:focus-visible {
+    outline: 2px solid var(--accent-lime);
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
+  /* ---- Typography helpers ---- */
+  .prose-body {
+    font-family: var(--font-body), "DM Sans", system-ui, sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+  }
+
+  .prose-editorial {
+    font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .section-label {
+    @apply text-eyebrow uppercase font-bold text-ink-soft;
+  }
+
+  .rule {
+    @apply border-t border-ink/15;
+  }
+
+  .rule-heavy {
+    @apply border-t-2 border-ink;
+  }
+
+  /* ---- Brutal building blocks (kept for backward compat) ---- */
   .card-brutal {
     @apply border-brutal border-ink bg-paper-white p-4 transition-all duration-150;
   }
@@ -86,5 +134,33 @@ body {
 
   .highlighter {
     @apply bg-accent-lime px-1 text-[#1a1a1a];
+  }
+
+  /* ---- Hero entrance stagger ---- */
+  .hero-eyebrow {
+    animation: fadeUp 0.5s ease-out 0s both;
+  }
+  .hero-title {
+    animation: fadeUp 0.6s ease-out 0.1s both;
+  }
+  .hero-body {
+    animation: fadeUp 0.5s ease-out 0.25s both;
+  }
+  .hero-meta {
+    animation: fadeUp 0.5s ease-out 0.35s both;
+  }
+}
+
+/* ---- prefers-reduced-motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-ticker {
+    animation: none !important;
   }
 }
