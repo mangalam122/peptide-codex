@@ -70,6 +70,8 @@ export interface Paper {
   publishedDate: string;
   doi?: string;
   pubmedId?: string;
+  pmcId?: string;
+  journalUrl?: string;
   evidenceLevel: EvidenceLevel;
   plainSummary: string;
   keyFindings: string[];

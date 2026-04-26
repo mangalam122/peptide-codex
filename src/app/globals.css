@@ -92,7 +92,7 @@ body {
   }
 
   .rule {
-    @apply border-t border-ink/15;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
   }
 
   .rule-heavy {
