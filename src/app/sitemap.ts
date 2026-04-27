@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { peptides } from "@/data/peptides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://peptidecodex.com";
+  const baseUrl = "https://peptidecodex.info";
 
   const peptidePages = peptides.map((p) => ({
     url: `${baseUrl}/peptide/${p.slug}/`,

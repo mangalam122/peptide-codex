@@ -17,7 +17,7 @@ import {
   generateOrganizationJsonLd,
 } from "@/lib/seo";
 
-const SITE_URL = "https://peptidecodex.com";
+const SITE_URL = "https://peptidecodex.info";
 
 export function generateStaticParams() {
   return peptides.map((p) => ({ slug: p.slug }));

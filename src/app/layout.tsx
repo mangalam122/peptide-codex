@@ -35,14 +35,14 @@ export const metadata: Metadata = {
   },
   description:
     "An independent research archive for 30 peptides. Community reports, peer-reviewed papers, and plain-English summaries. Updated daily.",
-  metadataBase: new URL("https://peptidecodex.com"),
-  alternates: { canonical: "https://peptidecodex.com/" },
+  metadataBase: new URL("https://peptidecodex.info"),
+  alternates: { canonical: "https://peptidecodex.info/" },
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Peptide Codex",
     images: [
-      { url: "https://peptidecodex.com/og-image.png", width: 1200, height: 630 },
+      { url: "https://peptidecodex.info/og-image.png", width: 1200, height: 630 },
     ],
   },
   twitter: {

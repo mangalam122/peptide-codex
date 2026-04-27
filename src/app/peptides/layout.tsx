@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-const SITE_URL = "https://peptidecodex.com";
+const SITE_URL = "https://peptidecodex.info";
 
 export const metadata: Metadata = {
   title: "Peptide Catalogue — All 30 Peptides",

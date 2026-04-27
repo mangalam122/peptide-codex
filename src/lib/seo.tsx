@@ -1,6 +1,6 @@
 import { Peptide } from "./types";
 
-const SITE_URL = "https://peptidecodex.com";
+const SITE_URL = "https://peptidecodex.info";
 
 // Organization schema — used on all pages
 export function generateOrganizationJsonLd() {

@@ -64,7 +64,7 @@ export default function NavBar() {
 
         <div className="flex items-center gap-3">
           <span className="hidden bg-ink px-2 py-0.5 font-mono text-[10px] tracking-[0.08em] text-paper md:inline-block">
-            MVP
+            LIVE
           </span>
           <ThemeToggle />
           <button

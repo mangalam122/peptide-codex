@@ -9,7 +9,7 @@ import {
   generateOrganizationJsonLd,
 } from "@/lib/seo";
 
-const SITE_URL = "https://peptidecodex.com";
+const SITE_URL = "https://peptidecodex.info";
 
 export const metadata: Metadata = {
   title: "What Are Peptides? — Beginner's Guide",

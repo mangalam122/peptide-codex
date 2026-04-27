@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { JsonLd, generateOrganizationJsonLd, generateBreadcrumbJsonLd } from "@/lib/seo";
 
-const SITE_URL = "https://peptidecodex.com";
+const SITE_URL = "https://peptidecodex.info";
 
 export const metadata: Metadata = {
   title: "About",

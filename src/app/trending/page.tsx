@@ -5,7 +5,7 @@ import Badge from "@/components/ui/Badge";
 import Link from "next/link";
 import { JsonLd, generateOrganizationJsonLd, generateBreadcrumbJsonLd } from "@/lib/seo";
 
-const SITE_URL = "https://peptidecodex.com";
+const SITE_URL = "https://peptidecodex.info";
 
 export const metadata: Metadata = {
   title: "Trending Peptides — Analytics Dashboard",

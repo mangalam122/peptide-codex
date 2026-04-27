@@ -57,7 +57,7 @@ export default function Footer() {
 
       <div className="mx-auto max-w-6xl border-t border-ink/15 px-5 py-4 md:px-gutter">
         <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-faint">
-          &copy; {year} &middot; peptidecodex.com &middot; {peptides.length}{" "}
+          &copy; {year} &middot; peptidecodex.info &middot; {peptides.length}{" "}
           compounds &middot; {papers.length}+ papers &middot; Updated daily
         </p>
       </div>

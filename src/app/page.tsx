@@ -28,7 +28,7 @@ export default function HomePage() {
     ["Research Papers", `${papers.length}+`, false],
     ["Categories", "8", false],
     ["Last Updated", "Apr 2026", false],
-    ["Status", "MVP Live", true],
+    ["Status", "Live", true],
   ];
 
   return (
@@ -46,7 +46,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_320px] md:gap-12">
           <div>
             <p className="hero-eyebrow text-eyebrow uppercase font-bold text-accent-red mb-5">
-              Research Database &middot; Est. 2025 &middot; peptidecodex.com
+              Research Database &middot; Est. 2025 &middot; peptidecodex.info
             </p>
             <h1 className="hero-title mb-6 font-mono text-display-xl font-bold">
               The Open
