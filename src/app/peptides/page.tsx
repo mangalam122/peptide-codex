@@ -4,8 +4,32 @@ import { useState, useMemo } from "react";
 import { peptides, getAllCategories } from "@/data/peptides";
 import PeptideCard from "@/components/cards/PeptideCard";
 import SearchBar from "@/components/ui/SearchBar";
+import { cn } from "@/lib/utils";
 
 type SortOption = "trending" | "alpha" | "experiences" | "research";
+
+function FilterButton({
+  active,
+  children,
+  ...props
+}: React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  active: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      {...props}
+      className={cn(
+        "shrink-0 border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors md:py-1.5",
+        active
+          ? "border-ink bg-ink text-paper"
+          : "border-ink/20 bg-transparent text-ink-soft hover:border-ink hover:text-ink"
+      )}
+    >
+      {children}
+    </button>
+  );
+}
 
 export default function PeptidesPage() {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
@@ -34,95 +58,87 @@ export default function PeptidesPage() {
     return result;
   }, [activeCategory, sortBy]);
 
+  const sortOptions: Array<[SortOption, string]> = [
+    ["trending", "Trending"],
+    ["alpha", "A–Z"],
+    ["experiences", "Most Experiences"],
+    ["research", "Most Research"],
+  ];
+
   return (
-    <div className="space-y-6">
-      <div className="border-brutal border-ink bg-paper-white p-6">
-        <div className="window-chrome -mx-6 -mt-6 mb-4">
-          <div className="window-dot bg-accent-red" />
-          <div className="window-dot bg-yellow-400" />
-          <div className="window-dot bg-positive" />
-          <span className="ml-2 font-mono text-xs text-ink-faint">
-            catalogue.db
-          </span>
-        </div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight">
-          Peptide Catalogue_
-        </h1>
-        <p className="mt-1 text-sm text-ink-soft">
-          All {peptides.length} peptides. Filter by category, sort by what
-          matters.
+    <div>
+      {/* Page header */}
+      <section className="border-b border-ink/15 pb-10">
+        <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.2em] text-accent-red">
+          Index &middot; {peptides.length} entries
         </p>
-        <div className="mt-4">
+        <h1 className="mb-4 font-mono text-display-lg font-bold leading-[1.0]">
+          The Catalogue.
+        </h1>
+        <p className="prose-body mb-8 max-w-xl">
+          Every peptide in the codex. Filter by category, sort by what matters
+          to you. Each entry links through to a full research dossier.
+        </p>
+        <div className="max-w-xl">
           <SearchBar peptides={peptides} />
         </div>
-      </div>
+      </section>
 
-      {/* Category Filters */}
-      <div className="flex flex-wrap gap-2">
-        <button
-          onClick={() => setActiveCategory(null)}
-          className={`badge-brutal transition-colors ${
-            !activeCategory
-              ? "bg-ink text-white"
-              : "bg-paper-white text-ink hover:bg-accent-lime"
-          }`}
-        >
-          ALL ({peptides.length})
-        </button>
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() =>
-              setActiveCategory(activeCategory === cat ? null : cat)
-            }
-            className={`badge-brutal -rotate-1 transition-colors ${
-              activeCategory === cat
-                ? "bg-ink text-white"
-                : "bg-paper-white text-ink hover:bg-accent-lime"
-            }`}
+      {/* Filters */}
+      <section className="py-8">
+        <p className="section-label mb-3">Filter</p>
+        <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
+          <FilterButton
+            active={!activeCategory}
+            onClick={() => setActiveCategory(null)}
           >
-            {cat} ({peptides.filter((p) => p.category === cat).length})
-          </button>
-        ))}
-      </div>
+            All ({peptides.length})
+          </FilterButton>
+          {categories.map((cat) => (
+            <FilterButton
+              key={cat}
+              active={activeCategory === cat}
+              onClick={() =>
+                setActiveCategory(activeCategory === cat ? null : cat)
+              }
+            >
+              {cat} ({peptides.filter((p) => p.category === cat).length})
+            </FilterButton>
+          ))}
+        </div>
 
-      {/* Sort Options */}
-      <div className="flex items-center gap-2 font-mono text-xs">
-        <span className="text-ink-faint">SORT:</span>
-        {(
-          [
-            ["trending", "Trending"],
-            ["alpha", "A-Z"],
-            ["experiences", "Most Experiences"],
-            ["research", "Most Research"],
-          ] as const
-        ).map(([value, label]) => (
-          <button
-            key={value}
-            onClick={() => setSortBy(value)}
-            className={`border-brutal px-2 py-1 transition-colors ${
-              sortBy === value
-                ? "border-ink bg-accent-lime font-bold"
-                : "border-transparent hover:border-ink"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+        <div className="mt-5">
+          <p className="section-label mb-3">Sort</p>
+          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
+            {sortOptions.map(([value, label]) => (
+              <FilterButton
+                key={value}
+                active={sortBy === value}
+                onClick={() => setSortBy(value)}
+              >
+                {label}
+              </FilterButton>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Grid */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((p) => (
-          <PeptideCard key={p.slug} peptide={p} />
-        ))}
-      </div>
-
-      {filtered.length === 0 && (
-        <div className="py-12 text-center font-mono text-ink-faint">
-          No peptides found for this filter.
+      <section className="pb-section">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((p) => (
+            <PeptideCard key={p.slug} peptide={p} />
+          ))}
         </div>
-      )}
+
+        {filtered.length === 0 && (
+          <div className="py-16 text-center">
+            <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-ink-faint">
+              No peptides match this filter.
+            </p>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

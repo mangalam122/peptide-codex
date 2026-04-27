@@ -15,7 +15,7 @@ const categoryColors: Record<PeptideCategory, string> = {
 export default function Badge({ category }: { category: PeptideCategory }) {
   return (
     <span
-      className={`badge-brutal -rotate-2 ${categoryColors[category] || "bg-ink text-white"}`}
+      className={`badge-brutal ${categoryColors[category] || "bg-ink text-white"}`}
     >
       {category}
     </span>
